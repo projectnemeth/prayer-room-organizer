@@ -68,6 +68,7 @@ function messageForInvitationError(payload: unknown): VolunteerInvitationError {
     'interest-not-found': 'This serving interest is no longer available. Refresh the queue and try again.',
     'interest-not-ready': 'This serving interest has already been invited or closed. Refresh the queue before trying again.',
     forbidden: 'Your current role cannot send volunteer invitations.',
+    'privileged-account-needs-admin': 'This email belongs to a coordinator or administrator account. An administrator must restore it from account settings.',
     unauthorized: 'Your session has ended. Sign in again before sending an invitation.',
     'auth-account-exists': 'This person already has a private account. Their access was not changed; ask them to use the private sign-in page.',
     'profile-activation-failed': 'The invitation email was sent, but approval did not finish. Choose “Try approval again” to complete access before asking them to sign in.',
