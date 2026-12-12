@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { projectApiKey } from "./api-key.ts";
-import { canSendVolunteerInvitation } from "./authorization.ts";
+import { canReactivateProfile, canSendVolunteerInvitation } from "./authorization.ts";
 
 type InvitationResponse =
   | { outcome: "invitation-sent"; email: string }
@@ -150,6 +150,13 @@ Deno.serve(async (request) => {
   }
 
   if (existingProfile) {
+    // Restoring a suspended or inactive account must not grant more than the
+    // caller could grant through the normal profile rules. Coordinator accounts
+    // need an administrator; administrator accounts are never restored here.
+    if (!canReactivateProfile(caller, existingProfile)) {
+      return respond({ code: "privileged-account-needs-admin" }, 403);
+    }
+
     const activated = await activateVolunteerProfile(adminClient, {
       id: existingProfile.id,
       name,
